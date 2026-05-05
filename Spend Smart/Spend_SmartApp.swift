@@ -1,21 +1,46 @@
-//
-//  Spend_SmartApp.swift
-//  Spend Smart
-//
-//  Created by R P DESHITHA on 2026-05-05.
-//
-
 import SwiftUI
-import CoreData
 
 @main
-struct Spend_SmartApp: App {
-    let persistenceController = PersistenceController.shared
+struct SpendSmartApp: App {
+    @Environment(\.scenePhase) private var scenePhase
+    private let stack = CoreDataStack.shared
+    @State private var isLocked = true
+    @State private var isAuthenticated = false
+    @State private var hasCompletedOnboarding = false
+
+    init() {
+        stack.seedDefaultCategories()
+        let settings = stack.fetchUserSettings()
+        _isLocked = State(initialValue: settings.biometricLockEnabled)
+        _hasCompletedOnboarding = State(initialValue: settings.hasCompletedOnboarding)
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            rootView
+                .environment(\.managedObjectContext, stack.viewContext)
+                .preferredColorScheme(.dark)
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background {
+                        let settings = stack.fetchUserSettings()
+                        if settings.biometricLockEnabled && settings.lockOnBackground {
+                            isLocked = true
+                        }
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var rootView: some View {
+        if !isAuthenticated {
+            AuthRootView(isAuthenticated: $isAuthenticated)
+        } else if !hasCompletedOnboarding {
+            OnboardingFlowView(hasCompletedOnboarding: $hasCompletedOnboarding)
+        } else if isLocked {
+            BiometricLockView(isLocked: $isLocked)
+        } else {
+            MainTabView()
         }
     }
 }
