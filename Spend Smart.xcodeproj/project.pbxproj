@@ -6,14 +6,119 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		40D3DE862FA9FC7500EF77A8 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40D3DE852FA9FC7500EF77A8 /* WidgetKit.framework */; };
+		40D3DE882FA9FC7500EF77A8 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40D3DE872FA9FC7500EF77A8 /* SwiftUI.framework */; };
+		40D3DE992FA9FC7600EF77A8 /* SpendSmartWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 40D3DE832FA9FC7500EF77A8 /* SpendSmartWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		40D3DEAE2FA9FCB800EF77A8 /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40D3DEAD2FA9FCB800EF77A8 /* Intents.framework */; };
+		40D3DEB92FA9FCB800EF77A8 /* IntentsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40D3DEB82FA9FCB800EF77A8 /* IntentsUI.framework */; };
+		40D3DEC32FA9FCB900EF77A8 /* SpendSmartIntentsUI.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		40D3DEC62FA9FCB900EF77A8 /* SpendSmartIntents.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 40D3DEAC2FA9FCB800EF77A8 /* SpendSmartIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		40D3DE972FA9FC7600EF77A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40D3DDFF2FA9E7E000EF77A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 40D3DE822FA9FC7500EF77A8;
+			remoteInfo = SpendSmartWidgetExtension;
+		};
+		40D3DEC12FA9FCB900EF77A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40D3DDFF2FA9E7E000EF77A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 40D3DEB62FA9FCB800EF77A8;
+			remoteInfo = SpendSmartIntentsUI;
+		};
+		40D3DEC42FA9FCB900EF77A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40D3DDFF2FA9E7E000EF77A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 40D3DEAB2FA9FCB800EF77A8;
+			remoteInfo = SpendSmartIntents;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		40D3DE9E2FA9FC7600EF77A8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				40D3DEC62FA9FCB900EF77A8 /* SpendSmartIntents.appex in Embed Foundation Extensions */,
+				40D3DE992FA9FC7600EF77A8 /* SpendSmartWidgetExtension.appex in Embed Foundation Extensions */,
+				40D3DEC32FA9FCB900EF77A8 /* SpendSmartIntentsUI.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		40D3DE072FA9E7E000EF77A8 /* Spend Smart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Spend Smart.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		40D3DE832FA9FC7500EF77A8 /* SpendSmartWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpendSmartWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		40D3DE852FA9FC7500EF77A8 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		40D3DE872FA9FC7500EF77A8 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		40D3DEAC2FA9FCB800EF77A8 /* SpendSmartIntents.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpendSmartIntents.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		40D3DEAD2FA9FCB800EF77A8 /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
+		40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpendSmartIntentsUI.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		40D3DEB82FA9FCB800EF77A8 /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		40D3DE9A2FA9FC7600EF77A8 /* Exceptions for "SpendSmartWidget" folder in "SpendSmartWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 40D3DE822FA9FC7500EF77A8 /* SpendSmartWidgetExtension */;
+		};
+		40D3DEC72FA9FCB900EF77A8 /* Exceptions for "SpendSmartIntents" folder in "SpendSmartIntents" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */;
+		};
+		40D3DECB2FA9FCB900EF77A8 /* Exceptions for "SpendSmartIntentsUI" folder in "SpendSmartIntentsUI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 40D3DEB62FA9FCB800EF77A8 /* SpendSmartIntentsUI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		40D3DE092FA9E7E000EF77A8 /* Spend Smart */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Spend Smart";
+			sourceTree = "<group>";
+		};
+		40D3DE892FA9FC7500EF77A8 /* SpendSmartWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				40D3DE9A2FA9FC7600EF77A8 /* Exceptions for "SpendSmartWidget" folder in "SpendSmartWidgetExtension" target */,
+			);
+			path = SpendSmartWidget;
+			sourceTree = "<group>";
+		};
+		40D3DEAF2FA9FCB800EF77A8 /* SpendSmartIntents */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				40D3DEC72FA9FCB900EF77A8 /* Exceptions for "SpendSmartIntents" folder in "SpendSmartIntents" target */,
+			);
+			path = SpendSmartIntents;
+			sourceTree = "<group>";
+		};
+		40D3DEBA2FA9FCB800EF77A8 /* SpendSmartIntentsUI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				40D3DECB2FA9FCB900EF77A8 /* Exceptions for "SpendSmartIntentsUI" folder in "SpendSmartIntentsUI" target */,
+			);
+			path = SpendSmartIntentsUI;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,6 +131,31 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		40D3DE802FA9FC7500EF77A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40D3DE882FA9FC7500EF77A8 /* SwiftUI.framework in Frameworks */,
+				40D3DE862FA9FC7500EF77A8 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEA92FA9FCB800EF77A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40D3DEAE2FA9FCB800EF77A8 /* Intents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEB42FA9FCB800EF77A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40D3DEB92FA9FCB800EF77A8 /* IntentsUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -33,6 +163,10 @@
 			isa = PBXGroup;
 			children = (
 				40D3DE092FA9E7E000EF77A8 /* Spend Smart */,
+				40D3DE892FA9FC7500EF77A8 /* SpendSmartWidget */,
+				40D3DEAF2FA9FCB800EF77A8 /* SpendSmartIntents */,
+				40D3DEBA2FA9FCB800EF77A8 /* SpendSmartIntentsUI */,
+				40D3DE842FA9FC7500EF77A8 /* Frameworks */,
 				40D3DE082FA9E7E000EF77A8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +175,22 @@
 			isa = PBXGroup;
 			children = (
 				40D3DE072FA9E7E000EF77A8 /* Spend Smart.app */,
+				40D3DE832FA9FC7500EF77A8 /* SpendSmartWidgetExtension.appex */,
+				40D3DEAC2FA9FCB800EF77A8 /* SpendSmartIntents.appex */,
+				40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		40D3DE842FA9FC7500EF77A8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				40D3DE852FA9FC7500EF77A8 /* WidgetKit.framework */,
+				40D3DE872FA9FC7500EF77A8 /* SwiftUI.framework */,
+				40D3DEAD2FA9FCB800EF77A8 /* Intents.framework */,
+				40D3DEB82FA9FCB800EF77A8 /* IntentsUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +203,14 @@
 				40D3DE032FA9E7E000EF77A8 /* Sources */,
 				40D3DE042FA9E7E000EF77A8 /* Frameworks */,
 				40D3DE052FA9E7E000EF77A8 /* Resources */,
+				40D3DE9E2FA9FC7600EF77A8 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				40D3DE982FA9FC7600EF77A8 /* PBXTargetDependency */,
+				40D3DEC22FA9FCB900EF77A8 /* PBXTargetDependency */,
+				40D3DEC52FA9FCB900EF77A8 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				40D3DE092FA9E7E000EF77A8 /* Spend Smart */,
@@ -69,6 +221,72 @@
 			productName = "Spend Smart";
 			productReference = 40D3DE072FA9E7E000EF77A8 /* Spend Smart.app */;
 			productType = "com.apple.product-type.application";
+		};
+		40D3DE822FA9FC7500EF77A8 /* SpendSmartWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40D3DE9B2FA9FC7600EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartWidgetExtension" */;
+			buildPhases = (
+				40D3DE7F2FA9FC7500EF77A8 /* Sources */,
+				40D3DE802FA9FC7500EF77A8 /* Frameworks */,
+				40D3DE812FA9FC7500EF77A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				40D3DE892FA9FC7500EF77A8 /* SpendSmartWidget */,
+			);
+			name = SpendSmartWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = SpendSmartWidgetExtension;
+			productReference = 40D3DE832FA9FC7500EF77A8 /* SpendSmartWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40D3DEC82FA9FCB900EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartIntents" */;
+			buildPhases = (
+				40D3DEA82FA9FCB800EF77A8 /* Sources */,
+				40D3DEA92FA9FCB800EF77A8 /* Frameworks */,
+				40D3DEAA2FA9FCB800EF77A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				40D3DEAF2FA9FCB800EF77A8 /* SpendSmartIntents */,
+			);
+			name = SpendSmartIntents;
+			packageProductDependencies = (
+			);
+			productName = SpendSmartIntents;
+			productReference = 40D3DEAC2FA9FCB800EF77A8 /* SpendSmartIntents.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		40D3DEB62FA9FCB800EF77A8 /* SpendSmartIntentsUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40D3DECC2FA9FCB900EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartIntentsUI" */;
+			buildPhases = (
+				40D3DEB32FA9FCB800EF77A8 /* Sources */,
+				40D3DEB42FA9FCB800EF77A8 /* Frameworks */,
+				40D3DEB52FA9FCB800EF77A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				40D3DEBA2FA9FCB800EF77A8 /* SpendSmartIntentsUI */,
+			);
+			name = SpendSmartIntentsUI;
+			packageProductDependencies = (
+			);
+			productName = SpendSmartIntentsUI;
+			productReference = 40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +299,15 @@
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					40D3DE062FA9E7E000EF77A8 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					40D3DE822FA9FC7500EF77A8 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					40D3DEAB2FA9FCB800EF77A8 = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					40D3DEB62FA9FCB800EF77A8 = {
 						CreatedOnToolsVersion = 26.2;
 					};
 				};
@@ -100,12 +327,36 @@
 			projectRoot = "";
 			targets = (
 				40D3DE062FA9E7E000EF77A8 /* Spend Smart */,
+				40D3DE822FA9FC7500EF77A8 /* SpendSmartWidgetExtension */,
+				40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */,
+				40D3DEB62FA9FCB800EF77A8 /* SpendSmartIntentsUI */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		40D3DE052FA9E7E000EF77A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DE812FA9FC7500EF77A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEAA2FA9FCB800EF77A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEB52FA9FCB800EF77A8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +373,46 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		40D3DE7F2FA9FC7500EF77A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEA82FA9FCB800EF77A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40D3DEB32FA9FCB800EF77A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		40D3DE982FA9FC7600EF77A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 40D3DE822FA9FC7500EF77A8 /* SpendSmartWidgetExtension */;
+			targetProxy = 40D3DE972FA9FC7600EF77A8 /* PBXContainerItemProxy */;
+		};
+		40D3DEC22FA9FCB900EF77A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 40D3DEB62FA9FCB800EF77A8 /* SpendSmartIntentsUI */;
+			targetProxy = 40D3DEC12FA9FCB900EF77A8 /* PBXContainerItemProxy */;
+		};
+		40D3DEC52FA9FCB900EF77A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */;
+			targetProxy = 40D3DEC42FA9FCB900EF77A8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		40D3DE152FA9E7E200EF77A8 /* Debug */ = {
@@ -306,6 +596,172 @@
 			};
 			name = Release;
 		};
+		40D3DE9C2FA9FC7600EF77A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		40D3DE9D2FA9FC7600EF77A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		40D3DEC92FA9FCB900EF77A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartIntents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		40D3DECA2FA9FCB900EF77A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartIntents";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		40D3DECD2FA9FCB900EF77A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartIntentsUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartIntentsUI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartIntentsUI";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		40D3DECE2FA9FCB900EF77A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpendSmartIntentsUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SpendSmartIntentsUI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartIntentsUI";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +779,33 @@
 			buildConfigurations = (
 				40D3DE182FA9E7E200EF77A8 /* Debug */,
 				40D3DE192FA9E7E200EF77A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40D3DE9B2FA9FC7600EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40D3DE9C2FA9FC7600EF77A8 /* Debug */,
+				40D3DE9D2FA9FC7600EF77A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40D3DEC82FA9FCB900EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartIntents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40D3DEC92FA9FCB900EF77A8 /* Debug */,
+				40D3DECA2FA9FCB900EF77A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40D3DECC2FA9FCB900EF77A8 /* Build configuration list for PBXNativeTarget "SpendSmartIntentsUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40D3DECD2FA9FCB900EF77A8 /* Debug */,
+				40D3DECE2FA9FCB900EF77A8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

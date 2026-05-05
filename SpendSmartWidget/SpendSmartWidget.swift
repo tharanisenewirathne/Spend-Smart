@@ -1,55 +1,88 @@
+//
+//  SpendSmartWidget.swift
+//  SpendSmartWidget
+//
+//  Created by R P DESHITHA on 2026-05-05.
+//
+
 import WidgetKit
 import SwiftUI
 
-// Add this target in Xcode: File > New > Target > Widget Extension
-// Set bundle ID to: com.tharani.Spend-Smart.Widget
-// Add AppGroupConstants.swift to this target's membership
-// Enable App Groups capability with: group.com.spendsmart.app
+struct Provider: AppIntentTimelineProvider {
+    func placeholder(in context: Context) -> SimpleEntry {
+        SimpleEntry(date: Date(), configuration: ConfigurationAppIntent())
+    }
 
-@main
-struct SpendSmartWidgetBundle: WidgetBundle {
-    var body: some Widget {
-        SmallWidget()
-        MediumWidget()
-        LockScreenWidget()
+    func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
+        SimpleEntry(date: Date(), configuration: configuration)
+    }
+    
+    func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
+        var entries: [SimpleEntry] = []
+
+        // Generate a timeline consisting of five entries an hour apart, starting from the current date.
+        let currentDate = Date()
+        for hourOffset in 0 ..< 5 {
+            let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset, to: currentDate)!
+            let entry = SimpleEntry(date: entryDate, configuration: configuration)
+            entries.append(entry)
+        }
+
+        return Timeline(entries: entries, policy: .atEnd)
+    }
+
+//    func relevances() async -> WidgetRelevances<ConfigurationAppIntent> {
+//        // Generate a list containing the contexts this widget is relevant in.
+//    }
+}
+
+struct SimpleEntry: TimelineEntry {
+    let date: Date
+    let configuration: ConfigurationAppIntent
+}
+
+struct SpendSmartWidgetEntryView : View {
+    var entry: Provider.Entry
+
+    var body: some View {
+        VStack {
+            Text("Time:")
+            Text(entry.date, style: .time)
+
+            Text("Favorite Emoji:")
+            Text(entry.configuration.favoriteEmoji)
+        }
     }
 }
 
-struct SmallWidget: Widget {
-    let kind = "SmallWidget"
+struct SpendSmartWidget: Widget {
+    let kind: String = "SpendSmartWidget"
+
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: SpendSmartProvider()) { entry in
-            SmallWidgetView(entry: entry)
-                .containerBackground(Color(hex: "#0F172A"), for: .widget)
+        AppIntentConfiguration(kind: kind, intent: ConfigurationAppIntent.self, provider: Provider()) { entry in
+            SpendSmartWidgetEntryView(entry: entry)
+                .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Today's Spending")
-        .description("See how much you've spent today.")
-        .supportedFamilies([.systemSmall])
     }
 }
 
-struct MediumWidget: Widget {
-    let kind = "MediumWidget"
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: SpendSmartProvider()) { entry in
-            MediumWidgetView(entry: entry)
-                .containerBackground(Color(hex: "#0F172A"), for: .widget)
-        }
-        .configurationDisplayName("Budget Overview")
-        .description("See your monthly budget at a glance.")
-        .supportedFamilies([.systemMedium])
+extension ConfigurationAppIntent {
+    fileprivate static var smiley: ConfigurationAppIntent {
+        let intent = ConfigurationAppIntent()
+        intent.favoriteEmoji = "😀"
+        return intent
+    }
+    
+    fileprivate static var starEyes: ConfigurationAppIntent {
+        let intent = ConfigurationAppIntent()
+        intent.favoriteEmoji = "🤩"
+        return intent
     }
 }
 
-struct LockScreenWidget: Widget {
-    let kind = "LockScreenWidget"
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: SpendSmartProvider()) { entry in
-            LockScreenWidgetView(entry: entry)
-                .containerBackground(.clear, for: .widget)
-        }
-        .configurationDisplayName("Spending Summary")
-        .description("Quick spending overview on lock screen.")
-        .supportedFamilies([.accessoryRectangular])
-    }
+#Preview(as: .systemSmall) {
+    SpendSmartWidget()
+} timeline: {
+    SimpleEntry(date: .now, configuration: .smiley)
+    SimpleEntry(date: .now, configuration: .starEyes)
 }
