@@ -38,6 +38,13 @@
 			remoteGlobalIDString = 40D3DEAB2FA9FCB800EF77A8;
 			remoteInfo = SpendSmartIntents;
 		};
+		CCCC00070000000000007777 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 40D3DDFF2FA9E7E000EF77A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 40D3DE062FA9E7E000EF77A8;
+			remoteInfo = "Spend Smart";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -65,6 +72,7 @@
 		40D3DEAD2FA9FCB800EF77A8 /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
 		40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpendSmartIntentsUI.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		40D3DEB82FA9FCB800EF77A8 /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
+		CCCC00010000000000001111 /* SpendSmartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpendSmartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -121,6 +129,11 @@
 			path = SpendSmartIntentsUI;
 			sourceTree = "<group>";
 		};
+		CCCC00060000000000006666 /* SpendSmartTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpendSmartTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,6 +169,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CCCC00040000000000004444 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -166,6 +186,7 @@
 				40D3DE892FA9FC7500EF77A8 /* SpendSmartWidget */,
 				40D3DEAF2FA9FCB800EF77A8 /* SpendSmartIntents */,
 				40D3DEBA2FA9FCB800EF77A8 /* SpendSmartIntentsUI */,
+				CCCC00060000000000006666 /* SpendSmartTests */,
 				40D3DE842FA9FC7500EF77A8 /* Frameworks */,
 				40D3DE082FA9E7E000EF77A8 /* Products */,
 			);
@@ -178,6 +199,7 @@
 				40D3DE832FA9FC7500EF77A8 /* SpendSmartWidgetExtension.appex */,
 				40D3DEAC2FA9FCB800EF77A8 /* SpendSmartIntents.appex */,
 				40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */,
+				CCCC00010000000000001111 /* SpendSmartTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -288,6 +310,29 @@
 			productReference = 40D3DEB72FA9FCB800EF77A8 /* SpendSmartIntentsUI.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		CCCC00020000000000002222 /* SpendSmartTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CCCC00090000000000009999 /* Build configuration list for PBXNativeTarget "SpendSmartTests" */;
+			buildPhases = (
+				CCCC00030000000000003333 /* Sources */,
+				CCCC00040000000000004444 /* Frameworks */,
+				CCCC00050000000000005555 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CCCC00080000000000008888 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CCCC00060000000000006666 /* SpendSmartTests */,
+			);
+			name = SpendSmartTests;
+			packageProductDependencies = (
+			);
+			productName = SpendSmartTests;
+			productReference = CCCC00010000000000001111 /* SpendSmartTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -310,6 +355,10 @@
 					40D3DEB62FA9FCB800EF77A8 = {
 						CreatedOnToolsVersion = 26.2;
 					};
+					CCCC00020000000000002222 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 40D3DE062FA9E7E000EF77A8;
+					};
 				};
 			};
 			buildConfigurationList = 40D3DE022FA9E7E000EF77A8 /* Build configuration list for PBXProject "Spend Smart" */;
@@ -330,6 +379,7 @@
 				40D3DE822FA9FC7500EF77A8 /* SpendSmartWidgetExtension */,
 				40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */,
 				40D3DEB62FA9FCB800EF77A8 /* SpendSmartIntentsUI */,
+				CCCC00020000000000002222 /* SpendSmartTests */,
 			);
 		};
 /* End PBXProject section */
@@ -357,6 +407,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		40D3DEB52FA9FCB800EF77A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CCCC00050000000000005555 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -394,6 +451,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CCCC00030000000000003333 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -411,6 +475,11 @@
 			isa = PBXTargetDependency;
 			target = 40D3DEAB2FA9FCB800EF77A8 /* SpendSmartIntents */;
 			targetProxy = 40D3DEC42FA9FCB900EF77A8 /* PBXContainerItemProxy */;
+		};
+		CCCC00080000000000008888 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 40D3DE062FA9E7E000EF77A8 /* Spend Smart */;
+			targetProxy = CCCC00070000000000007777 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -762,6 +831,44 @@
 			};
 			name = Release;
 		};
+		CCCC000A0000000000000AAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Spend Smart.app/Spend Smart";
+			};
+			name = Debug;
+		};
+		CCCC000B0000000000000BBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.tharani.Spend-Smart.SpendSmartTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Spend Smart.app/Spend Smart";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -806,6 +913,15 @@
 			buildConfigurations = (
 				40D3DECD2FA9FCB900EF77A8 /* Debug */,
 				40D3DECE2FA9FCB900EF77A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CCCC00090000000000009999 /* Build configuration list for PBXNativeTarget "SpendSmartTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCCC000A0000000000000AAA /* Debug */,
+				CCCC000B0000000000000BBB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

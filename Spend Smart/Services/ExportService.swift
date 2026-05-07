@@ -26,8 +26,10 @@ final class ExportService {
             csv += "\(date),\(type),\(category),\(amount),\(currency),\(note),\(payment),\(location)\n"
         }
 
+        let fileDateFmt = DateFormatter()
+        fileDateFmt.dateFormat = "yyyyMMdd_HHmmss"
         let tmpURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("SpendSmart_\(Date().formatted(.iso8601)).csv")
+            .appendingPathComponent("SpendSmart_\(fileDateFmt.string(from: Date())).csv")
 
         do {
             try csv.write(to: tmpURL, atomically: true, encoding: .utf8)

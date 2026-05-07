@@ -24,12 +24,12 @@ final class TransactionViewModel {
 
         var dict: [String: [Transaction]] = [:]
         let fmt = DateFormatter()
-        fmt.dateFormat = "MMMM d"
+        fmt.dateFormat = "MMMM d, yyyy"
 
         for txn in filtered {
             let d = txn.date ?? Date()
             let key: String
-            if cal.isDate(d, inSameDayAs: today)     { key = "Today" }
+            if cal.isDate(d, inSameDayAs: today)          { key = "Today" }
             else if cal.isDate(d, inSameDayAs: yesterday) { key = "Yesterday" }
             else { key = fmt.string(from: d) }
             dict[key, default: []].append(txn)

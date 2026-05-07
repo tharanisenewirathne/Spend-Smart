@@ -11,7 +11,8 @@ struct SpendSmartApp: App {
     init() {
         stack.seedDefaultCategories()
         let settings = stack.fetchUserSettings()
-        _isLocked = State(initialValue: settings.biometricLockEnabled)
+        _isAuthenticated = State(initialValue: AuthService.shared.isLoggedIn)
+        _isLocked = State(initialValue: settings.biometricLockEnabled && AuthService.shared.isLoggedIn)
         _hasCompletedOnboarding = State(initialValue: settings.hasCompletedOnboarding)
     }
 

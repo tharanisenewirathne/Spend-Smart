@@ -257,7 +257,10 @@ struct AddTransactionView: View {
     }
 
     private func save() {
-        guard let amount = Double(amountText), amount > 0 else {
+        let normalised = amountText
+            .trimmingCharacters(in: .whitespaces)
+            .replacingOccurrences(of: ",", with: ".")
+        guard let amount = Double(normalised), amount > 0 else {
             errorMessage = "Please enter a valid amount."; return
         }
         guard let category = selectedCategory else {

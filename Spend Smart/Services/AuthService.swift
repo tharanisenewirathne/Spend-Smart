@@ -25,8 +25,13 @@ final class AuthService: NSObject {
         loadFromKeychain(key: userNameKey)
     }
 
+    static func isValidEmail(_ email: String) -> Bool {
+        let pattern = #"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"#
+        return email.range(of: pattern, options: .regularExpression) != nil
+    }
+
     func register(fullName: String, email: String, password: String) throws {
-        guard !email.isEmpty, email.contains("@") else {
+        guard AuthService.isValidEmail(email) else {
             throw AppError.authFailure("Please enter a valid email address.")
         }
         guard password.count >= 8 else {
