@@ -2,8 +2,11 @@ import SwiftUI
 
 struct ForgotPasswordView: View {
     @Environment(\.dismiss) private var dismiss
+    @Binding var isAuthenticated: Bool
+
     @State private var email = ""
     @State private var submitted = false
+    @State private var showReset = false
     @State private var errorMessage: String?
 
     var body: some View {
@@ -30,6 +33,9 @@ struct ForgotPasswordView: View {
                 Spacer()
             }
             .padding(.horizontal, DesignSystem.Spacing.lg)
+        }
+        .sheet(isPresented: $showReset) {
+            ResetPasswordView(isAuthenticated: $isAuthenticated, email: email)
         }
         .alert(
             "Error",
@@ -76,12 +82,13 @@ struct ForgotPasswordView: View {
                 Text("Email Sent!")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(DesignSystem.Colors.textPrimary)
-                Text("Check \(email) for a password reset link.")
+                Text("Check \(email) for further instructions.")
                     .font(DesignSystem.Typography.body())
                     .foregroundStyle(DesignSystem.Colors.textSecondary)
                     .multilineTextAlignment(.center)
             }
 
+            SSButton("Reset Password") { showReset = true }
             SSButton("Resend Email") { sendReset() }
             SSButton("Back to Sign In", color: DesignSystem.Colors.surface) { dismiss() }
         }
@@ -96,5 +103,5 @@ struct ForgotPasswordView: View {
 }
 
 #Preview {
-    ForgotPasswordView()
+    ForgotPasswordView(isAuthenticated: .constant(false))
 }

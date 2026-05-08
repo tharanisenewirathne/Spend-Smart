@@ -127,6 +127,39 @@ final class CoreDataStack {
         defaults.set(now,           forKey: AppGroupConstants.Keys.lastUpdated)
     }
 
+    // Drains any transactions queued by the Siri / AppIntents LogExpenseIntent
+    // and persists them into Core Data. Called on foreground in SpendSmartApp.
+    func processPendingSiriTransactions() {
+        let defaults = AppGroupConstants.sharedDefaults
+        guard let pending = defaults.array(forKey: "pendingSiriTransactions") as? [[String: Any]],
+              !pending.isEmpty else { return }
+
+        defaults.removeObject(forKey: "pendingSiriTransactions")
+
+        let ctx = container.viewContext
+        let catReq = NSFetchRequest<Category>(entityName: "Category")
+        let allCategories = (try? ctx.fetch(catReq)) ?? []
+
+        for item in pending {
+            guard let amount = item["amount"] as? Double,
+                  let timestamp = item["date"] as? Double else { continue }
+            let categoryName = item["categoryName"] as? String ?? "Other"
+            let note = item["note"] as? String ?? ""
+            let type = item["type"] as? String ?? "expense"
+
+            let tx = Transaction(context: ctx)
+            tx.id = UUID()
+            tx.amount = amount
+            tx.type = type
+            tx.note = note.isEmpty ? nil : note
+            tx.date = Date(timeIntervalSince1970: timestamp)
+            tx.paymentType = "Other"
+            tx.category = allCategories.first { $0.name == categoryName }
+                ?? allCategories.first { $0.name == "Other" }
+        }
+        save()
+    }
+
     func seedDefaultCategories() {
         let req = NSFetchRequest<Category>(entityName: "Category")
         req.predicate = NSPredicate(format: "isDefault == YES")

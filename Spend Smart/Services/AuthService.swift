@@ -83,6 +83,21 @@ final class AuthService: NSObject {
         }
     }
 
+    func resetPassword(email: String, newPassword: String) throws {
+        let normalizedEmail = email.lowercased()
+        guard AuthService.isValidEmail(normalizedEmail) else {
+            throw AppError.authFailure("Please enter a valid email address.")
+        }
+        guard newPassword.count >= 8 else {
+            throw AppError.authFailure("Password must be at least 8 characters.")
+        }
+        guard loadFromKeychain(key: userPasswordKey(for: normalizedEmail)) != nil else {
+            throw AppError.authFailure("No account found with this email address.")
+        }
+        let newPasswordHash = hashPassword(newPassword)
+        try saveToKeychain(key: userPasswordKey(for: normalizedEmail), value: newPasswordHash)
+    }
+
     func signOut() {
         deleteFromKeychain(key: sessionKey)
         deleteFromKeychain(key: userEmailKey)

@@ -34,7 +34,7 @@ struct LoginView: View {
             }
         }
         .sheet(isPresented: $showForgot) {
-            ForgotPasswordView()
+            ForgotPasswordView(isAuthenticated: $isAuthenticated)
         }
         .alert(
             "Sign In Failed",

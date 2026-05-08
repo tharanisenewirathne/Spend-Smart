@@ -22,7 +22,9 @@ struct SpendSmartApp: App {
                 .environment(\.managedObjectContext, stack.viewContext)
                 .preferredColorScheme(.dark)
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .background {
+                    if phase == .active {
+                        stack.processPendingSiriTransactions()
+                    } else if phase == .background {
                         let settings = stack.fetchUserSettings()
                         if settings.biometricLockEnabled && settings.lockOnBackground {
                             isLocked = true
