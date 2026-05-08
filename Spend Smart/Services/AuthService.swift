@@ -10,6 +10,8 @@ final class AuthService: NSObject {
     private let sessionKey      = "userSession"
     private let userEmailKey    = "userEmail"
     private let userNameKey     = "userName"
+    private let userPasswordPrefix = "userPassword_"
+    private let userNamePrefix     = "storedUserName_"
 
     private override init() {}
 
@@ -31,7 +33,8 @@ final class AuthService: NSObject {
     }
 
     func register(fullName: String, email: String, password: String) throws {
-        guard AuthService.isValidEmail(email) else {
+        let normalizedEmail = email.lowercased()
+        guard AuthService.isValidEmail(normalizedEmail) else {
             throw AppError.authFailure("Please enter a valid email address.")
         }
         guard password.count >= 8 else {
@@ -40,24 +43,50 @@ final class AuthService: NSObject {
         guard !fullName.trimmingCharacters(in: .whitespaces).isEmpty else {
             throw AppError.authFailure("Please enter your full name.")
         }
-        let token = hashPassword(password) + "_" + email
+        if loadFromKeychain(key: userPasswordKey(for: normalizedEmail)) != nil {
+            throw AppError.authFailure("An account with this email already exists.")
+        }
+        let passwordHash = hashPassword(password)
+        try saveToKeychain(key: userPasswordKey(for: normalizedEmail), value: passwordHash)
+        try saveToKeychain(key: storedUserNameKey(for: normalizedEmail), value: fullName)
+
+        let token = passwordHash + "_" + normalizedEmail
         try saveToKeychain(key: sessionKey, value: token)
-        try saveToKeychain(key: userEmailKey, value: email)
+        try saveToKeychain(key: userEmailKey, value: normalizedEmail)
         try saveToKeychain(key: userNameKey, value: fullName)
+
+        let settings = CoreDataStack.shared.fetchUserSettings()
+        if settings.fullName == nil || settings.fullName!.isEmpty {
+            settings.fullName = fullName
+            settings.email = normalizedEmail
+            CoreDataStack.shared.save()
+        }
     }
 
     func signIn(email: String, password: String) throws {
-        guard !email.isEmpty, !password.isEmpty else {
+        let normalizedEmail = email.lowercased()
+        guard !normalizedEmail.isEmpty, !password.isEmpty else {
             throw AppError.authFailure("Please enter your email and password.")
         }
-        let expectedToken = hashPassword(password) + "_" + email
-        guard let stored = loadFromKeychain(key: sessionKey), stored == expectedToken else {
+        guard let storedHash = loadFromKeychain(key: userPasswordKey(for: normalizedEmail)) else {
             throw AppError.authFailure("Invalid email or password.")
+        }
+        let expectedToken = hashPassword(password) + "_" + normalizedEmail
+        let storedToken = storedHash + "_" + normalizedEmail
+        guard expectedToken == storedToken else {
+            throw AppError.authFailure("Invalid email or password.")
+        }
+        try saveToKeychain(key: sessionKey, value: storedToken)
+        try saveToKeychain(key: userEmailKey, value: normalizedEmail)
+        if let storedName = loadFromKeychain(key: storedUserNameKey(for: normalizedEmail)) {
+            try saveToKeychain(key: userNameKey, value: storedName)
         }
     }
 
     func signOut() {
         deleteFromKeychain(key: sessionKey)
+        deleteFromKeychain(key: userEmailKey)
+        deleteFromKeychain(key: userNameKey)
     }
 
     func handleAppleSignIn(credential: ASAuthorizationAppleIDCredential) throws {
@@ -86,6 +115,14 @@ final class AuthService: NSObject {
         let data = Data(password.utf8)
         let hash = SHA256.hash(data: data)
         return hash.compactMap { String(format: "%02x", $0) }.joined()
+    }
+
+    private func userPasswordKey(for email: String) -> String {
+        userPasswordPrefix + email
+    }
+
+    private func storedUserNameKey(for email: String) -> String {
+        userNamePrefix + email
     }
 
     private func saveToKeychain(key: String, value: String) throws {

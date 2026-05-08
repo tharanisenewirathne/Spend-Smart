@@ -36,7 +36,13 @@ struct LoginView: View {
         .sheet(isPresented: $showForgot) {
             ForgotPasswordView()
         }
-        .alert("Sign In Failed", isPresented: .constant(errorMessage != nil)) {
+        .alert(
+            "Sign In Failed",
+            isPresented: Binding(
+                get: { errorMessage != nil },
+                set: { if !$0 { errorMessage = nil } }
+            )
+        ) {
             Button("OK") { errorMessage = nil }
         } message: {
             Text(errorMessage ?? "")

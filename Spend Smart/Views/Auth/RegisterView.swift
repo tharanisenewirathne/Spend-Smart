@@ -64,7 +64,13 @@ struct RegisterView: View {
                 .padding(.horizontal, DesignSystem.Spacing.lg)
             }
         }
-        .alert("Registration Failed", isPresented: .constant(errorMessage != nil)) {
+        .alert(
+            "Registration Failed",
+            isPresented: Binding(
+                get: { errorMessage != nil },
+                set: { if !$0 { errorMessage = nil } }
+            )
+        ) {
             Button("OK") { errorMessage = nil }
         } message: {
             Text(errorMessage ?? "")

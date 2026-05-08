@@ -31,9 +31,17 @@ struct ForgotPasswordView: View {
             }
             .padding(.horizontal, DesignSystem.Spacing.lg)
         }
-        .alert("Error", isPresented: .constant(errorMessage != nil)) {
+        .alert(
+            "Error",
+            isPresented: Binding(
+                get: { errorMessage != nil },
+                set: { if !$0 { errorMessage = nil } }
+            )
+        ) {
             Button("OK") { errorMessage = nil }
-        } message: { Text(errorMessage ?? "") }
+        } message: {
+            Text(errorMessage ?? "")
+        }
     }
 
     private var enterEmailView: some View {
